@@ -4,11 +4,11 @@ use std::iter;
 use std::sync::Arc;
 
 use php2rs_compatibility_tools::value::{PhpArray, Value};
-use php2rs_jackalope_jackalope_doctrine_dbal::console::{DoctrineDbalHelper, application};
 use php2rs_doctrine_dbal::driver::BoxFuture;
 use php2rs_doctrine_dbal::driver::pdo_sqlite::Driver;
 use php2rs_doctrine_dbal::platforms::{AbstractPlatform, MySQLPlatform, SharedPlatform};
 use php2rs_doctrine_dbal::{Connection, ConnectionOverrides, Exception, ParameterTypes};
+use php2rs_jackalope_jackalope_doctrine_dbal::console::{DoctrineDbalHelper, application};
 use symfony_console::helper::helper_set::HelperSet;
 use symfony_console::tester::command_tester::{CommandTester, ExecuteOptions};
 

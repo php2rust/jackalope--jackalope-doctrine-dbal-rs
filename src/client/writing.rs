@@ -8,6 +8,7 @@ use std::sync::Arc;
 
 use indexmap::{IndexMap, IndexSet};
 use php_dom_xpath::NodeId;
+use php2rs_compatibility_tools::regex::{Pcre, preg_quote};
 use php2rs_compatibility_tools::value::{PhpArray, PhpString, Thrown, Value};
 use php2rs_doctrine_dbal::ParameterType;
 use php2rs_doctrine_dbal::query::{ConflictResolutionMode, QueryBuilder};
@@ -23,7 +24,6 @@ use php2rs_phpcr_phpcr::{
     PropertyType, RepositoryException, SimpleCredentials,
 };
 use php2rs_phpcr_phpcr_utils::PathHelper;
-use php2rs_compatibility_tools::regex::{Pcre, preg_quote};
 
 use super::Parent;
 use super::properties::{Properties, PropsData, props_to_xml};

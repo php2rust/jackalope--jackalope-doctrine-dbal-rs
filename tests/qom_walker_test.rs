@@ -4,10 +4,10 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use php2rs_compatibility_tools::value::{Thrown, Value};
-use php2rs_jackalope_jackalope_doctrine_dbal::block_on;
-use php2rs_jackalope_jackalope_doctrine_dbal::query::{QomWalker, Subtypes};
 use php2rs_jackalope_jackalope::Factory;
 use php2rs_jackalope_jackalope::query::qom::{Length, PropertyValue, QueryObjectModelFactory};
+use php2rs_jackalope_jackalope_doctrine_dbal::block_on;
+use php2rs_jackalope_jackalope_doctrine_dbal::query::{QomWalker, Subtypes};
 use php2rs_phpcr_phpcr::ExceptionClass;
 use php2rs_phpcr_phpcr::query::InvalidQueryException;
 use php2rs_phpcr_phpcr::query::qom::query_object_model_constants_interface::{

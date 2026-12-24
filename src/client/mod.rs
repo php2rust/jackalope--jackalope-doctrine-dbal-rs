@@ -391,11 +391,15 @@ impl Overrides for Client {
 macro_rules! optional_interfaces {
     ($class:ty, $name:literal) => {
         impl php2rs_jackalope_jackalope::transport::OptionalInterfaces for $class {
-            fn as_writing(&self) -> Option<&dyn php2rs_jackalope_jackalope::transport::WritingInterface> {
+            fn as_writing(
+                &self,
+            ) -> Option<&dyn php2rs_jackalope_jackalope::transport::WritingInterface> {
                 Some(self)
             }
 
-            fn as_query(&self) -> Option<&dyn php2rs_jackalope_jackalope::transport::QueryInterface> {
+            fn as_query(
+                &self,
+            ) -> Option<&dyn php2rs_jackalope_jackalope::transport::QueryInterface> {
                 Some(self)
             }
 
@@ -407,13 +411,15 @@ macro_rules! optional_interfaces {
 
             fn as_node_type_management(
                 &self,
-            ) -> Option<&dyn php2rs_jackalope_jackalope::transport::NodeTypeManagementInterface> {
+            ) -> Option<&dyn php2rs_jackalope_jackalope::transport::NodeTypeManagementInterface>
+            {
                 Some(self)
             }
 
             fn as_workspace_management(
                 &self,
-            ) -> Option<&dyn php2rs_jackalope_jackalope::transport::WorkspaceManagementInterface> {
+            ) -> Option<&dyn php2rs_jackalope_jackalope::transport::WorkspaceManagementInterface>
+            {
                 Some(self)
             }
 
