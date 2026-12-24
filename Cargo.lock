@@ -1341,7 +1341,7 @@ dependencies = [
 
 [[package]]
 name = "php2rs-jackalope-jackalope-doctrine-dbal"
-version = "0.1.0"
+version = "2.0.3"
 dependencies = [
  "indexmap",
  "php-dom-xpath",
