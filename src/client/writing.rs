@@ -8,22 +8,22 @@ use std::sync::Arc;
 
 use indexmap::{IndexMap, IndexSet};
 use php_dom_xpath::NodeId;
-use php_value::{PhpArray, PhpString, Thrown, Value};
-use php2rust_doctrine_dbal::ParameterType;
-use php2rust_doctrine_dbal::query::{ConflictResolutionMode, QueryBuilder};
-use php2rust_jackalope::node_type::NodeProcessor;
-use php2rust_jackalope::transport::{
+use php2rs_compatibility_tools::regex::{Pcre, preg_quote};
+use php2rs_compatibility_tools::value::{PhpArray, PhpString, Thrown, Value};
+use php2rs_doctrine_dbal::ParameterType;
+use php2rs_doctrine_dbal::query::{ConflictResolutionMode, QueryBuilder};
+use php2rs_jackalope_jackalope::node_type::NodeProcessor;
+use php2rs_jackalope_jackalope::transport::{
     AddNodeOperation, MoveNodeOperation, RemoveNodeOperation, RemovePropertyOperation,
 };
-use php2rust_jackalope::{Item as _, Node};
-use php2rust_phpcr::node_type::ConstraintViolationException;
-use php2rust_phpcr::{
+use php2rs_jackalope_jackalope::{Item as _, Node};
+use php2rs_phpcr_phpcr::node_type::ConstraintViolationException;
+use php2rs_phpcr_phpcr::{
     ExceptionClass, ItemExistsException, ItemInterface as _, ItemNotFoundException,
     NoSuchWorkspaceException, NodeInterface, PathNotFoundException, PropertyInterface,
     PropertyType, RepositoryException, SimpleCredentials,
 };
-use php2rust_phpcr_utils::PathHelper;
-use php2rust_regex::{Pcre, preg_quote};
+use php2rs_phpcr_phpcr_utils::PathHelper;
 
 use super::Parent;
 use super::properties::{Properties, PropsData, props_to_xml};

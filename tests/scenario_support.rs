@@ -7,23 +7,23 @@
 use std::cell::Cell;
 use std::sync::Arc;
 
-use php_value::datetime::DateTime;
-use php_value::numeric::var_export_float;
-use php_value::object::{StdClass, to_array};
-use php_value::stream::{Resource, stream_get_contents};
-use php_value::{Key, PhpArray, PhpString, Thrown, Value};
-use php2rust_jackalope::node_type::{ItemDefinitionData, NodeTypeData};
-use php2rust_jackalope::transport::TransportInterface;
-use php2rust_jackalope::{RawNode, RawValue, Repository, Session};
-use php2rust_phpcr::node_type::{
+use php2rs_compatibility_tools::value::datetime::DateTime;
+use php2rs_compatibility_tools::value::numeric::var_export_float;
+use php2rs_compatibility_tools::value::object::{StdClass, to_array};
+use php2rs_compatibility_tools::value::stream::{Resource, stream_get_contents};
+use php2rs_compatibility_tools::value::{Key, PhpArray, PhpString, Thrown, Value};
+use php2rs_jackalope_jackalope::node_type::{ItemDefinitionData, NodeTypeData};
+use php2rs_jackalope_jackalope::transport::TransportInterface;
+use php2rs_jackalope_jackalope::{RawNode, RawValue, Repository, Session};
+use php2rs_phpcr_phpcr::node_type::{
     ItemDefinitionInterface, NodeTypeDefinitionInterface, NodeTypeInterface,
     NodeTypeManagerInterface, NodeTypeTemplateInterface,
 };
-use php2rust_phpcr::query::{
+use php2rs_phpcr_phpcr::query::{
     Prefetch, QueryInterface, QueryManagerInterface, QueryResultInterface, RowInterface,
 };
-use php2rust_phpcr::transaction::UserTransactionInterface;
-use php2rust_phpcr::{
+use php2rs_phpcr_phpcr::transaction::UserTransactionInterface;
+use php2rs_phpcr_phpcr::{
     Filter, Item, ItemInterface, ItemVisitorInterface, Iter, NamespaceRegistryInterface,
     NodeInterface, OneOrMany, PropertyInterface, RepositoryInterface, SessionInterface,
     WorkspaceInterface, node_of, node_value, property_of,

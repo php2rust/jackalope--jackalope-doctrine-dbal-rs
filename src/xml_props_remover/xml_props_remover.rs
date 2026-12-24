@@ -3,8 +3,8 @@
 use std::fmt::Write as _;
 use std::mem;
 
-use php_value::Thrown;
-use php2rust_phpcr::PropertyType;
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_phpcr_phpcr::PropertyType;
 
 use crate::sax::{self, Attributes, Handler, attribute};
 

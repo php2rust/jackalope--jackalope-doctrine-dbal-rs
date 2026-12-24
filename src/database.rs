@@ -5,9 +5,9 @@
 
 use std::sync::Arc;
 
-use php_value::ops::to_int;
-use php_value::{Key, PhpArray, PhpString, Thrown, Value};
-use php2rust_doctrine_dbal::{
+use php2rs_compatibility_tools::value::ops::to_int;
+use php2rs_compatibility_tools::value::{Key, PhpArray, PhpString, Thrown, Value};
+use php2rs_doctrine_dbal::{
     ArrayParameterType, Connection, Exception, ParameterType, ParameterTypes, WrapperParameterType,
 };
 

@@ -1,8 +1,8 @@
 //! Upstream: jackalope/jackalope-doctrine-dbal tests/RepositoryFactoryDoctrineDBALTest.php
 
-use php_value::PhpArray;
+use php2rs_compatibility_tools::value::PhpArray;
 use php2rs_jackalope_jackalope_doctrine_dbal::{Parameters, RepositoryFactoryDoctrineDbal};
-use php2rust_phpcr::{ConfigurationException, ExceptionClass, RepositoryFactoryInterface};
+use php2rs_phpcr_phpcr::{ConfigurationException, ExceptionClass, RepositoryFactoryInterface};
 
 use crate::support::connection;
 

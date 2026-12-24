@@ -13,21 +13,21 @@ use std::fmt;
 use std::sync::{Arc, Mutex, MutexGuard, Weak};
 
 use indexmap::IndexMap;
-use php_value::stream::Resource;
-use php_value::{Key, PhpArray, Thrown, Value};
-use php2rust_doctrine_dbal::Connection;
-use php2rust_jackalope::node_type::{NodeTypeData, NodeTypeManager};
-use php2rust_jackalope::query::{Query, RawRow};
-use php2rust_jackalope::transport::{
+use php2rs_compatibility_tools::value::stream::Resource;
+use php2rs_compatibility_tools::value::{Key, PhpArray, Thrown, Value};
+use php2rs_doctrine_dbal::Connection;
+use php2rs_jackalope_jackalope::node_type::{NodeTypeData, NodeTypeManager};
+use php2rs_jackalope_jackalope::query::{Query, RawRow};
+use php2rs_jackalope_jackalope::transport::{
     AddNodeOperation, BaseTransport, MoveNodeOperation, NodeTypeManagementInterface,
     QueryInterface, RemoveNodeOperation, RemovePropertyOperation, TransactionInterface,
     TransportInterface, WorkspaceManagementInterface, WritingInterface,
 };
-use php2rust_jackalope::{FactoryInterface, Node, NotImplementedException, RawNode};
-use php2rust_phpcr::node_type::NodeTypeDefinitionInterface;
-use php2rust_phpcr::poison::IgnorePoison;
-use php2rust_phpcr::{CredentialsInterface, ExceptionClass, OneOrMany, SimpleCredentials};
-use php2rust_phpcr_utils::{UUIDHelper, ValueConverter};
+use php2rs_jackalope_jackalope::{FactoryInterface, Node, NotImplementedException, RawNode};
+use php2rs_phpcr_phpcr::node_type::NodeTypeDefinitionInterface;
+use php2rs_phpcr_phpcr::poison::IgnorePoison;
+use php2rs_phpcr_phpcr::{CredentialsInterface, ExceptionClass, OneOrMany, SimpleCredentials};
+use php2rs_phpcr_phpcr_utils::{UUIDHelper, ValueConverter};
 use references::{DeletedNodes, References};
 
 use crate::database::{Database, wait};
@@ -390,30 +390,36 @@ impl Overrides for Client {
 /// The interfaces that the client and the client with caches have.
 macro_rules! optional_interfaces {
     ($class:ty, $name:literal) => {
-        impl php2rust_jackalope::transport::OptionalInterfaces for $class {
-            fn as_writing(&self) -> Option<&dyn php2rust_jackalope::transport::WritingInterface> {
+        impl php2rs_jackalope_jackalope::transport::OptionalInterfaces for $class {
+            fn as_writing(
+                &self,
+            ) -> Option<&dyn php2rs_jackalope_jackalope::transport::WritingInterface> {
                 Some(self)
             }
 
-            fn as_query(&self) -> Option<&dyn php2rust_jackalope::transport::QueryInterface> {
+            fn as_query(
+                &self,
+            ) -> Option<&dyn php2rs_jackalope_jackalope::transport::QueryInterface> {
                 Some(self)
             }
 
             fn as_transaction(
                 &self,
-            ) -> Option<&dyn php2rust_jackalope::transport::TransactionInterface> {
+            ) -> Option<&dyn php2rs_jackalope_jackalope::transport::TransactionInterface> {
                 Some(self)
             }
 
             fn as_node_type_management(
                 &self,
-            ) -> Option<&dyn php2rust_jackalope::transport::NodeTypeManagementInterface> {
+            ) -> Option<&dyn php2rs_jackalope_jackalope::transport::NodeTypeManagementInterface>
+            {
                 Some(self)
             }
 
             fn as_workspace_management(
                 &self,
-            ) -> Option<&dyn php2rust_jackalope::transport::WorkspaceManagementInterface> {
+            ) -> Option<&dyn php2rs_jackalope_jackalope::transport::WorkspaceManagementInterface>
+            {
                 Some(self)
             }
 

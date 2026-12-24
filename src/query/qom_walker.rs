@@ -5,22 +5,22 @@ use std::sync::Arc;
 use std::{fmt, iter};
 
 use indexmap::IndexMap;
-use php_value::datetime::{DateTime, TimeZone};
-use php_value::{Thrown, Value};
-use php2rust_doctrine_dbal::Connection;
-use php2rust_doctrine_dbal::platforms::SharedPlatform;
-use php2rust_jackalope::NotImplementedException;
-use php2rust_jackalope::node_type::NodeTypeManager;
-use php2rust_jackalope::query::qom::{PropertyValue, Selector};
-use php2rust_phpcr::node_type::NodeTypeManagerInterface;
-use php2rust_phpcr::query::InvalidQueryException;
-use php2rust_phpcr::query::qom::query_object_model_constants_interface::{
+use php2rs_compatibility_tools::value::datetime::{DateTime, TimeZone};
+use php2rs_compatibility_tools::value::{Thrown, Value};
+use php2rs_doctrine_dbal::Connection;
+use php2rs_doctrine_dbal::platforms::SharedPlatform;
+use php2rs_jackalope_jackalope::NotImplementedException;
+use php2rs_jackalope_jackalope::node_type::NodeTypeManager;
+use php2rs_jackalope_jackalope::query::qom::{PropertyValue, Selector};
+use php2rs_phpcr_phpcr::node_type::NodeTypeManagerInterface;
+use php2rs_phpcr_phpcr::query::InvalidQueryException;
+use php2rs_phpcr_phpcr::query::qom::query_object_model_constants_interface::{
     JCR_JOIN_TYPE_INNER, JCR_JOIN_TYPE_LEFT_OUTER, JCR_JOIN_TYPE_RIGHT_OUTER,
     JCR_OPERATOR_EQUAL_TO, JCR_OPERATOR_GREATER_THAN, JCR_OPERATOR_GREATER_THAN_OR_EQUAL_TO,
     JCR_OPERATOR_LESS_THAN, JCR_OPERATOR_LESS_THAN_OR_EQUAL_TO, JCR_OPERATOR_LIKE,
     JCR_OPERATOR_NOT_EQUAL_TO, JCR_ORDER_ASCENDING, JCR_ORDER_DESCENDING,
 };
-use php2rust_phpcr::query::qom::{
+use php2rs_phpcr_phpcr::query::qom::{
     AndInterface, ChildNodeInterface, ChildNodeJoinConditionInterface, ComparisonInterface,
     ConstraintInterface, ConstraintKind, DescendantNodeInterface,
     DescendantNodeJoinConditionInterface, EquiJoinConditionInterface, FullTextSearchInterface,
@@ -29,7 +29,7 @@ use php2rust_phpcr::query::qom::{
     PropertyValueInterface, QueryObjectModelInterface, SameNodeInterface, SelectorInterface,
     SourceInterface, SourceKind,
 };
-use php2rust_phpcr::{ExceptionClass, NamespaceException};
+use php2rs_phpcr_phpcr::{ExceptionClass, NamespaceException};
 
 use crate::database::{Database, wait};
 use crate::support::{Platform, from_dbal, text};

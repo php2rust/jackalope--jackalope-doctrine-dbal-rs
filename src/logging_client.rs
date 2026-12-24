@@ -2,16 +2,16 @@
 
 use std::sync::Arc;
 
-use php_value::object::StdClass;
-use php_value::{PhpArray, Thrown, Value};
-use php2rust_doctrine_dbal::Connection;
-use php2rust_jackalope::query::{Query, RawRow};
-use php2rust_jackalope::transport::logging::LoggerInterface;
-use php2rust_jackalope::transport::{
+use php2rs_compatibility_tools::value::object::StdClass;
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
+use php2rs_doctrine_dbal::Connection;
+use php2rs_jackalope_jackalope::query::{Query, RawRow};
+use php2rs_jackalope_jackalope::transport::logging::LoggerInterface;
+use php2rs_jackalope_jackalope::transport::{
     AbstractReadLoggingWrapper, AbstractReadWriteLoggingWrapper, NodeTypeManagementInterface,
     QueryInterface, TransactionInterface, TransportInterface, WorkspaceManagementInterface,
 };
-use php2rust_phpcr::node_type::NodeTypeDefinitionInterface;
+use php2rs_phpcr_phpcr::node_type::NodeTypeDefinitionInterface;
 
 use crate::DbalClient;
 use crate::client::optional_interfaces;

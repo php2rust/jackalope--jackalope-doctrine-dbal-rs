@@ -3,19 +3,19 @@
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-use php_value::{Thrown, Value};
+use php2rs_compatibility_tools::value::{Thrown, Value};
+use php2rs_jackalope_jackalope::Factory;
+use php2rs_jackalope_jackalope::query::qom::{Length, PropertyValue, QueryObjectModelFactory};
 use php2rs_jackalope_jackalope_doctrine_dbal::block_on;
 use php2rs_jackalope_jackalope_doctrine_dbal::query::{QomWalker, Subtypes};
-use php2rust_jackalope::Factory;
-use php2rust_jackalope::query::qom::{Length, PropertyValue, QueryObjectModelFactory};
-use php2rust_phpcr::ExceptionClass;
-use php2rust_phpcr::query::InvalidQueryException;
-use php2rust_phpcr::query::qom::query_object_model_constants_interface::{
+use php2rs_phpcr_phpcr::ExceptionClass;
+use php2rs_phpcr_phpcr::query::InvalidQueryException;
+use php2rs_phpcr_phpcr::query::qom::query_object_model_constants_interface::{
     JCR_OPERATOR_EQUAL_TO, JCR_OPERATOR_GREATER_THAN, JCR_OPERATOR_GREATER_THAN_OR_EQUAL_TO,
     JCR_OPERATOR_LESS_THAN, JCR_OPERATOR_LESS_THAN_OR_EQUAL_TO, JCR_OPERATOR_LIKE,
     JCR_OPERATOR_NOT_EQUAL_TO,
 };
-use php2rust_phpcr::query::qom::{
+use php2rs_phpcr_phpcr::query::qom::{
     ConstraintInterface, OrderingInterface, QueryObjectModelFactoryInterface,
 };
 use rstest::rstest;

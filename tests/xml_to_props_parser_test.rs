@@ -1,9 +1,9 @@
 //! Upstream: jackalope/jackalope-doctrine-dbal tests/Transport/DoctrineDBAL/XmlParser/XmlToPropsParserTest.php
 
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_jackalope_jackalope::RawNode;
 use php2rs_jackalope_jackalope_doctrine_dbal::xml_parser::XmlToPropsParser;
-use php2rust_jackalope::RawNode;
-use php2rust_phpcr_utils::ValueConverter;
+use php2rs_phpcr_phpcr_utils::ValueConverter;
 
 fn parse(xml: &str, names: Option<&[&str]>) -> RawNode {
     let names = names.map(|names| {

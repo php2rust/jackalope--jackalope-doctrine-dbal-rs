@@ -5,18 +5,18 @@ Jackalope transport that keeps a content repository in a relational
 database. MIT; source and tests copyright Liip and others. Unofficial, not
 affiliated with or endorsed by the Jackalope project.
 
-The transport works on `php2rust-doctrine-dbal`. Make the tables one time,
+The transport works on `php2rs-doctrine-dbal`. Make the tables one time,
 and get the repository from the factory:
 
 ```rust
 use std::sync::Arc;
 
-use php_value::{PhpArray, Thrown, Value};
-use php2rust_doctrine_dbal::DriverManager;
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
+use php2rs_doctrine_dbal::DriverManager;
 use php2rs_jackalope_jackalope_doctrine_dbal::{
     Parameters, RepositoryFactoryDoctrineDbal, RepositorySchema, RepositorySchemaOptions,
 };
-use php2rust_phpcr::{
+use php2rs_phpcr_phpcr::{
     CredentialsInterface, NodeInterface, RepositoryFactoryInterface, RepositoryInterface,
     SessionInterface, SimpleCredentials,
 };

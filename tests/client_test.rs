@@ -1,11 +1,11 @@
 //! Upstream: jackalope/jackalope-doctrine-dbal tests/Transport/DoctrineDBAL/ClientTest.php
 //! Upstream: jackalope/jackalope-doctrine-dbal tests/Transport/DoctrineDBAL/CachedClientFunctionalTest.php
 
-use php_value::Value;
-use php_value::datetime::{DateTime, DateTimeImmutable, TimeZone};
+use php2rs_compatibility_tools::value::Value;
+use php2rs_compatibility_tools::value::datetime::{DateTime, DateTimeImmutable, TimeZone};
 use php2rs_jackalope_jackalope_doctrine_dbal::UuidGenerator;
-use php2rust_phpcr::{ExceptionClass, PropertyType, ValueFormatException};
-use php2rust_phpcr_utils::{NodeHelper, UUIDHelper};
+use php2rs_phpcr_phpcr::{ExceptionClass, PropertyType, ValueFormatException};
+use php2rs_phpcr_phpcr_utils::{NodeHelper, UUIDHelper};
 use rstest::rstest;
 
 use crate::support::{Fixture, Kind, add, get, int, set, text, try_set};

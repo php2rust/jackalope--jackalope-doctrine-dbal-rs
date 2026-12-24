@@ -3,13 +3,13 @@
 //! Upstream: jackalope/jackalope-doctrine-dbal src/Jackalope/Transport/DoctrineDBAL/Client.php
 
 use indexmap::IndexMap;
-use php_value::ops::to_int;
-use php_value::stream::{Resource, temp_stream};
-use php_value::{PhpArray, Thrown, Value};
-use php2rust_jackalope::{RawNode, RawValue};
-use php2rust_phpcr::node_type::NodeTypeManagerInterface;
-use php2rust_phpcr::{ExceptionClass, ItemNotFoundException, OneOrMany, RepositoryException};
-use php2rust_phpcr_utils::{PathHelper, UUIDHelper};
+use php2rs_compatibility_tools::value::ops::to_int;
+use php2rs_compatibility_tools::value::stream::{Resource, temp_stream};
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
+use php2rs_jackalope_jackalope::{RawNode, RawValue};
+use php2rs_phpcr_phpcr::node_type::NodeTypeManagerInterface;
+use php2rs_phpcr_phpcr::{ExceptionClass, ItemNotFoundException, OneOrMany, RepositoryException};
+use php2rs_phpcr_phpcr_utils::{PathHelper, UUIDHelper};
 
 use super::{Parent, not_implemented};
 use crate::database::{STRING, STRINGS, types};

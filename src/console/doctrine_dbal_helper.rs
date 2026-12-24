@@ -2,7 +2,7 @@
 
 use std::sync::Arc;
 
-use php2rust_doctrine_dbal::Connection;
+use php2rs_doctrine_dbal::Connection;
 use symfony_console::helper::helper_set::HelperInterface;
 
 /// Gives the commands the connection.

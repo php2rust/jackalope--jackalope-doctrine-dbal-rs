@@ -6,8 +6,8 @@
 
 use std::env;
 
-use php_value::PhpString;
-use php2rust_phpcr::PropertyType;
+use php2rs_compatibility_tools::value::PhpString;
+use php2rs_phpcr_phpcr::PropertyType;
 
 use crate::support::{Fixture, Kind, add, try_set};
 

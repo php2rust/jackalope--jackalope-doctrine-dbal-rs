@@ -5,16 +5,16 @@
 use std::sync::Arc;
 
 use indexmap::IndexMap;
-use php_value::{PhpArray, Thrown, Value};
-use php2rust_jackalope::node_type::{
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
+use php2rs_jackalope_jackalope::node_type::{
     ItemDefinitionData, NodeDefinitionData, NodeTypeData, PropertyDefinitionData,
 };
-use php2rust_jackalope::transport::StandardNodeTypes;
-use php2rust_phpcr::node_type::{
+use php2rs_jackalope_jackalope::transport::StandardNodeTypes;
+use php2rs_phpcr_phpcr::node_type::{
     ItemDefinitionInterface, NodeDefinitionInterface, NodeTypeDefinitionInterface,
     NodeTypeExistsException, PropertyDefinitionInterface,
 };
-use php2rust_phpcr::{ExceptionClass, RepositoryException};
+use php2rs_phpcr_phpcr::{ExceptionClass, RepositoryException};
 
 use super::Parent;
 use crate::database::{Database, number};

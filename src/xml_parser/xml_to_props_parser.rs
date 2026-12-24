@@ -2,12 +2,12 @@
 
 use std::mem;
 
-use php_value::datetime::{DateTime, date_default_timezone_get};
-use php_value::ops::{to_float, to_int};
-use php_value::{PhpArray, Thrown, Value};
-use php2rust_jackalope::RawNode;
-use php2rust_phpcr::PropertyType;
-use php2rust_phpcr_utils::ValueConverter;
+use php2rs_compatibility_tools::value::datetime::{DateTime, date_default_timezone_get};
+use php2rs_compatibility_tools::value::ops::{to_float, to_int};
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
+use php2rs_jackalope_jackalope::RawNode;
+use php2rs_phpcr_phpcr::PropertyType;
+use php2rs_phpcr_phpcr_utils::ValueConverter;
 
 use crate::sax::{self, Attributes, Handler, attribute};
 

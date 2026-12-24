@@ -3,10 +3,10 @@
 use std::ops::Deref;
 use std::sync::Arc;
 
-use php_value::{Key, PhpArray, Thrown, Value};
-use php2rust_doctrine_dbal::schema::{AbstractSchemaManager as _, Schema, SchemaConfig, Table};
-use php2rust_doctrine_dbal::{Connection, Exception};
-use php2rust_phpcr::{ExceptionClass, RepositoryException};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Thrown, Value};
+use php2rs_doctrine_dbal::schema::{AbstractSchemaManager as _, Schema, SchemaConfig, Table};
+use php2rs_doctrine_dbal::{Connection, Exception};
+use php2rs_phpcr_phpcr::{ExceptionClass, RepositoryException};
 
 use crate::database::{Database, wait};
 use crate::support::{array, from_dbal, text};

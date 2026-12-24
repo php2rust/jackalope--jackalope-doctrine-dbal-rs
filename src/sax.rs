@@ -2,7 +2,7 @@
 //!
 //! Upstream: none
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
 use quick_xml::Reader;
 use quick_xml::escape::{resolve_xml_entity, unescape};
 use quick_xml::events::{BytesStart, Event};

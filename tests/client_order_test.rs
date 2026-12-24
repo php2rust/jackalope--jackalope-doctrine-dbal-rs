@@ -3,12 +3,12 @@
 
 use std::sync::Arc;
 
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
 use php2rs_jackalope_jackalope_doctrine_dbal::block_on;
-use php2rust_phpcr::query::qom::DynamicOperandInterface;
-use php2rust_phpcr::query::qom::query_object_model_constants_interface::JCR_OPERATOR_NOT_EQUAL_TO;
-use php2rust_phpcr_utils::PathHelper;
-use php2rust_phpcr_utils::qom::QueryBuilder;
+use php2rs_phpcr_phpcr::query::qom::DynamicOperandInterface;
+use php2rs_phpcr_phpcr::query::qom::query_object_model_constants_interface::JCR_OPERATOR_NOT_EQUAL_TO;
+use php2rs_phpcr_phpcr_utils::PathHelper;
+use php2rs_phpcr_phpcr_utils::qom::QueryBuilder;
 use rstest::rstest;
 
 use crate::support::{Fixture, Kind, add, set};

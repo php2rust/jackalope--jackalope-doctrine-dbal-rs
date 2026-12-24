@@ -7,9 +7,9 @@ use std::sync::Arc;
 use std::task::{Context, Poll, Wake, Waker};
 use std::thread::{self, Thread};
 
-use php_value::{Key, PhpArray, Thrown, Value};
-use php2rust_doctrine_dbal::exception::ancestors;
-use php2rust_phpcr::exception;
+use php2rs_compatibility_tools::value::{Key, PhpArray, Thrown, Value};
+use php2rs_doctrine_dbal::exception::ancestors;
+use php2rs_phpcr_phpcr::exception;
 
 /// `Doctrine\DBAL\Exception`.
 const DBAL_EXCEPTION: &str = "Doctrine\\DBAL\\Exception";
@@ -42,7 +42,7 @@ pub fn block_on<F: Future>(future: F) -> F::Output {
 
 /// An exception of Doctrine DBAL with its class, message, code and previous
 /// exceptions.
-pub fn from_dbal(error: &php2rust_doctrine_dbal::Exception) -> Thrown {
+pub fn from_dbal(error: &php2rs_doctrine_dbal::Exception) -> Thrown {
     register(error.class());
     let mut thrown = Thrown::new(error.class(), error.message().clone(), error.code());
     thrown.previous = error

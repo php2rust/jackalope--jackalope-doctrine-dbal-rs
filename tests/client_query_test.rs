@@ -3,16 +3,16 @@
 
 use std::sync::Arc;
 
-use php_value::Value;
-use php2rust_phpcr::query::qom::query_object_model_constants_interface::{
+use php2rs_compatibility_tools::value::Value;
+use php2rs_phpcr_phpcr::query::qom::query_object_model_constants_interface::{
     JCR_JOIN_TYPE_INNER, JCR_OPERATOR_EQUAL_TO,
 };
-use php2rust_phpcr::query::qom::{
+use php2rs_phpcr_phpcr::query::qom::{
     ConstraintInterface, QueryObjectModelFactoryInterface, SourceInterface,
 };
-use php2rust_phpcr::query::query_interface::JCR_SQL2;
-use php2rust_phpcr::query::{Prefetch, QueryResultInterface};
-use php2rust_phpcr::{NodeInterface, PropertyType, property_value};
+use php2rs_phpcr_phpcr::query::query_interface::JCR_SQL2;
+use php2rs_phpcr_phpcr::query::{Prefetch, QueryResultInterface};
+use php2rs_phpcr_phpcr::{NodeInterface, PropertyType, property_value};
 use rstest::rstest;
 
 use crate::support::{Fixture, Kind, add, set, try_set};

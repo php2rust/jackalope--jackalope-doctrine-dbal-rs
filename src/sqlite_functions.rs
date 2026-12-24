@@ -6,10 +6,10 @@ use std::any::Any;
 use std::sync::Mutex;
 
 use php_dom_xpath::{DomXPath, NodeType, Tree as _, Value as XPathValue, XNode};
-use php_value::ops::{to_float, to_int};
-use php_value::{PhpString, Thrown, Value};
-use php2rust_doctrine_dbal::driver::pdo_sqlite::Inner;
-use php2rust_phpcr::poison::IgnorePoison;
+use php2rs_compatibility_tools::value::ops::{to_float, to_int};
+use php2rs_compatibility_tools::value::{PhpString, Thrown, Value};
+use php2rs_doctrine_dbal::driver::pdo_sqlite::Inner;
+use php2rs_phpcr_phpcr::poison::IgnorePoison;
 use rusqlite::functions::{Context, FunctionFlags};
 use rusqlite::types::{Value as SqlValue, ValueRef};
 
