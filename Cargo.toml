@@ -1,0 +1,202 @@
+[package]
+name = "php2rust-jackalope-doctrine-dbal"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Port of jackalope/jackalope-doctrine-dbal"
+# The integration tests build as one binary (tests/main.rs) instead of one
+# per file: one link and one set of build artifacts.
+autotests = false
+
+[[test]]
+name = "integration"
+path = "tests/main.rs"
+
+[features]
+default = ["pdo_sqlite"]
+# SQLite with the pdo_sqlite driver. The transport registers the functions
+# EXTRACTVALUE and CONCAT on the connection.
+pdo_sqlite = ["php2rust-doctrine-dbal/pdo_sqlite", "dep:rusqlite"]
+# The other databases of upstream.
+pdo_mysql = ["php2rust-doctrine-dbal/pdo_mysql"]
+pdo_pgsql = ["php2rust-doctrine-dbal/pdo_pgsql"]
+# The console command and helper, on symfony-console.
+console = ["dep:symfony-console", "php2rust-phpcr-utils/console"]
+
+[dependencies]
+indexmap = "2.12"
+php-dom-xpath = { workspace = true }
+php-value = { workspace = true }
+php2rust-doctrine-dbal = { workspace = true }
+php2rust-dom = { workspace = true }
+php2rust-jackalope = { workspace = true }
+php2rust-phpcr = { workspace = true }
+php2rust-phpcr-utils = { workspace = true }
+psr-simple-cache = { workspace = true }
+quick-xml = "0.42"
+# The same version as in php2rust-doctrine-dbal, which opens the connection.
+rusqlite = { version = "0.43.0", default-features = false, features = ["bundled", "functions"], optional = true }
+symfony-console = { workspace = true, optional = true }
+
+[dev-dependencies]
+php-value = { workspace = true, features = ["vectors"] }
+psr-log = { workspace = true }
+serde_json = "1.0.154"
+symfony-cache = { workspace = true }
+
+[lints]
+workspace = true
+
+# The package above is the whole workspace, laid out as upstream lays out
+# its repository (src/, tests/).
+[workspace]
+resolver = "3"
+
+# PHP behaviour crates from php2rust/compatibility-tools. The php2rust
+# repositories name each other by `branch = "main"`, so a build has one copy
+# of each crate; Cargo.lock records the commits. The alias keeps
+# `php_value::` in code. To work on both repositories, override the git
+# source with a local path in an uncommitted .cargo/config.toml (see
+# README.md).
+[workspace.dependencies]
+php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
+php2rust-dom = { git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
+# The database.
+php2rust-doctrine-dbal = { git = "https://github.com/php2rust/doctrine--dbal-rs", branch = "main", default-features = false }
+# PHPCR and its implementation, for which this is a transport.
+php2rust-jackalope = { git = "https://github.com/php2rust/jackalope--jackalope-rs", branch = "main" }
+php2rust-phpcr = { git = "https://github.com/php2rust/phpcr--phpcr-rs", branch = "main" }
+php2rust-phpcr-utils = { git = "https://github.com/php2rust/phpcr--phpcr-utils-rs", branch = "main" }
+# psr/simple-cache for the CachedClient, psr/log for the tests.
+psr-simple-cache = { git = "https://github.com/php2rust/php-fig--simple-cache-rs", branch = "main" }
+psr-log = { git = "https://github.com/php2rust/php-fig--log-rs", branch = "main" }
+# DOMXPath for the SQL function EXTRACTVALUE, symfony/console for the command
+# (`console` feature), symfony/cache for the tests.
+php-dom-xpath = { git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
+symfony-console = { package = "php2rust-symfony-console", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
+symfony-cache = { git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main", features = ["simple-cache"] }
+# Lints for every member (`[lints] workspace = true`), the same rule set as
+# symfony-rs and php2rust/compatibility-tools, plus the Google Rust style
+# guide's lints (https://google.github.io/styleguide/rustguide.html) shared
+# with php2rust.io-api; `#section` names the guide section.
+[workspace.lints.rust]
+# #when-and-how-to-write-documentation
+missing_docs = "warn"
+# #unsafe-code: nothing in this project needs unsafe code.
+unsafe_code = "forbid"
+# #no-unstable-features
+unstable_features = "deny"
+
+[workspace.lints.rustdoc]
+# #when-and-how-to-write-documentation
+broken_intra_doc_links = "warn"
+
+[workspace.lints.clippy]
+# The default groups (correctness, suspicious, style, complexity, perf) cover the
+# lints the guide names: ptr_arg, borrowed_box, should_implement_trait,
+# new_without_default, len_without_is_empty and wrong_self_convention, plus the
+# disallowed types and methods configured in clippy.toml.
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+# Pedantic lints that only add noise to a port.
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+missing_errors_doc = "allow"
+# AGENTS.md rules: no panics on external input, no stubs or debug
+# output left behind. Tests may unwrap (clippy.toml).
+unwrap_used = "warn"
+expect_used = "warn"
+todo = "warn"
+unimplemented = "warn"
+dbg_macro = "deny"
+print_stdout = "warn"
+
+# Code organization
+# #dont-use-glob-imports
+wildcard_imports = "warn"
+# #qualify-calls-to-top-level-functions-with-a-module-name
+absolute_paths = "warn"
+
+# Ownership and borrowing
+# #prefer-borrows-over-deep-copies
+redundant_clone = "warn"
+implicit_clone = "warn"
+needless_pass_by_value = "warn"
+
+# Function inputs and outputs
+# #accept-flexible-references-for-immutable-data
+ref_option = "warn"
+# #prefer-enum-over-bool-in-apis (thresholds in clippy.toml)
+fn_params_excessive_bools = "warn"
+struct_excessive_bools = "warn"
+
+# Documentation
+# #when-and-how-to-write-documentation: document panics.
+missing_panics_doc = "warn"
+
+# clippy::nursery, enabled one lint at a time (never the whole group).
+# `Self` instead of the type name inside its own impl.
+use_self = "warn"
+# Nursery lints with no hits in this repo: on, to keep new code clean.
+as_ptr_cast_mut = "warn"
+branches_sharing_code = "warn"
+clear_with_drain = "warn"
+coerce_container_to_any = "warn"
+collection_is_never_read = "warn"
+debug_assert_with_mut_call = "warn"
+derive_partial_eq_without_eq = "warn"
+doc_link_code = "warn"
+empty_enums = "warn"
+equatable_if_let = "warn"
+fallible_impl_from = "warn"
+future_not_send = "warn"
+imprecise_flops = "warn"
+iter_on_empty_collections = "warn"
+iter_on_single_items = "warn"
+iter_with_drain = "warn"
+large_stack_frames = "warn"
+literal_string_with_formatting_args = "warn"
+missing_const_for_fn = "warn"
+needless_collect = "warn"
+needless_pass_by_ref_mut = "warn"
+needless_type_cast = "warn"
+non_send_fields_in_send_ty = "warn"
+option_if_let_else = "warn"
+or_fun_call = "warn"
+path_buf_push_overwrite = "warn"
+read_zero_byte_vec = "warn"
+redundant_pub_crate = "warn"
+search_is_some = "warn"
+set_contains_or_insert = "warn"
+significant_drop_in_scrutinee = "warn"
+significant_drop_tightening = "warn"
+single_option_map = "warn"
+string_lit_as_bytes = "warn"
+suboptimal_flops = "warn"
+suspicious_operation_groupings = "warn"
+too_long_first_doc_paragraph = "warn"
+trailing_empty_array = "warn"
+trait_duplication_in_bounds = "warn"
+transmute_undefined_repr = "warn"
+trivial_regex = "warn"
+tuple_array_conversions = "warn"
+type_repetition_in_bounds = "warn"
+uninhabited_references = "warn"
+unnecessary_struct_initialization = "warn"
+unused_peekable = "warn"
+unused_rounding = "warn"
+useless_let_if_seq = "warn"
+volatile_composites = "warn"
+while_float = "warn"
+
+# Not enabled: exhaustive_enums and exhaustive_structs
+# (#apply-non_exhaustive-to-publicly-exposed-enums). They protect published APIs from
+# breaking changes; these crates are internal (publish = false).
+
+# Keep source locations for normal development without full debug symbols.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.test]
+debug = "line-tables-only"

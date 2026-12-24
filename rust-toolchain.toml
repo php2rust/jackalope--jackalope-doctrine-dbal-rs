@@ -1,0 +1,5 @@
+# One pinned stable toolchain for every php2rust repo. `cargo +nightly fmt`
+# still uses nightly (rustfmt.toml has nightly-only options).
+[toolchain]
+channel = "1.100.1"
+components = ["rustfmt", "clippy"]

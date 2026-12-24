@@ -1,0 +1,5 @@
+# Sources that only the oracle and the manifest read.
+# name	repository	tag or commit
+phpcr/phpcr	https://github.com/phpcr/phpcr.git	164715db7b351feabe8d35c72b62545daa326fc8
+phpcr/phpcr-utils	https://github.com/phpcr/phpcr-utils.git	7da1c5011e9df65e991eceae7b5e09cbf82158a4
+jackalope/jackalope	https://github.com/jackalope/jackalope.git	6b1d94cb0322b623ae34d69d0b564c967ddb9f15

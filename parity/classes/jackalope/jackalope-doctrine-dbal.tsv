@@ -1,0 +1,14 @@
+# jackalope/jackalope-doctrine-dbal at 4e807539269e83b781a98665d798fd14e02ceb2a: upstream file	classes	code lines	status	rust files
+cli-config.dist.php	-	59	pending	
+src/Jackalope/RepositoryFactoryDoctrineDBAL.php	RepositoryFactoryDoctrineDBAL	105	pending	
+src/Jackalope/Tools/Console/Command/InitDoctrineDbalCommand.php	InitDoctrineDbalCommand	97	pending	
+src/Jackalope/Tools/Console/Helper/DoctrineDbalHelper.php	DoctrineDbalHelper	19	pending	
+src/Jackalope/Transport/DoctrineDBAL/CachedClient.php	CachedClient	343	pending	
+src/Jackalope/Transport/DoctrineDBAL/Client.php	Client	1878	pending	
+src/Jackalope/Transport/DoctrineDBAL/LoggingClient.php	LoggingClient	72	pending	
+src/Jackalope/Transport/DoctrineDBAL/Query/QOMWalker.php	QOMWalker	672	pending	
+src/Jackalope/Transport/DoctrineDBAL/RepositorySchema.php	RepositorySchema	209	pending	
+src/Jackalope/Transport/DoctrineDBAL/Util/Xpath.php	Xpath	54	pending	
+src/Jackalope/Transport/DoctrineDBAL/XmlParser/XmlToPropsParser.php	XmlToPropsParser	134	pending	
+src/Jackalope/Transport/DoctrineDBAL/XmlPropsRemover/XmlPropsRemover.php	XmlPropsRemover	104	pending	
+src/dbal2_compat.php	-	2	pending	

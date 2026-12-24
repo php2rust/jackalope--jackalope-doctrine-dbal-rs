@@ -1,0 +1,15 @@
+# Formatting settings named by the Google Rust style guide:
+# https://google.github.io/styleguide/rustguide.html#use-the-appropriate-formatting-tool
+#
+# The last three options are unstable, so format with `cargo +nightly fmt`.
+# Stable rustfmt warns about them and applies the rest.
+
+max_width = 100
+
+# #a-use-statement-should-import-items-from-one-module
+imports_granularity = "Module"
+hex_literal_case = "Lower"
+format_macro_matchers = true
+
+# Not from the guide: std, external crates, then this crate, as the code already does.
+group_imports = "StdExternalCrate"

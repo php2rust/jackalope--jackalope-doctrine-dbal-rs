@@ -1,0 +1,41 @@
+# Clippy configuration for the workspace lints in Cargo.toml, with the
+# Google Rust style guide settings shared with php2rust.io-api
+# (https://google.github.io/styleguide/rustguide.html); `#section` names the
+# guide section.
+
+# These crates are internal (publish = false), so API lints apply to public items too.
+avoid-breaking-exported-api = false
+
+# #prefer-enum-over-bool-in-apis: two or more bool parameters or fields need an enum.
+max-fn-params-bools = 1
+max-struct-bools = 1
+
+# #qualify-calls-to-top-level-functions-with-a-module-name: `fs::read(..)` after
+# `use std::fs;`, not `std::fs::read(..)`.
+absolute-paths-max-segments = 2
+
+# Test code may unwrap, expect and print; library code may not.
+# #reporting-errors: "tests may use panics for assertions".
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-print-in-tests = true
+allow-dbg-in-tests = false
+# Product and standard names used as prose in doc comments.
+doc-valid-idents = ["PHPCR", "PHPUnit", "XPath", "JCR", "SQL2", ".."]
+
+disallowed-types = [
+    # #avoid-rc-and-arc: shared ownership is a judgment call, so each use carries an
+    # `#[expect(clippy::disallowed_types, reason = "...")]` that records why.
+    { path = "std::rc::Rc", reason = "prefer unique ownership and borrowing (guide: avoid Rc and Arc)" },
+    # `std::sync::Arc` is not listed: the interfaces are the types of shared
+    # PHP objects, so nearly every signature here has one.
+]
+
+disallowed-methods = [
+    # #dont-call-paniccatch_unwind
+    { path = "std::panic::catch_unwind", reason = "guide: don't call panic::catch_unwind" },
+    # #handling-poison: never reach inside a poisoned lock.
+    { path = "std::sync::PoisonError::into_inner", reason = "guide: handling poison" },
+    { path = "std::sync::PoisonError::get_ref", reason = "guide: handling poison" },
+    { path = "std::sync::PoisonError::get_mut", reason = "guide: handling poison" },
+]
