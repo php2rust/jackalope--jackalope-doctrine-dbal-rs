@@ -3,9 +3,9 @@
 //! Upstream: jackalope/jackalope-doctrine-dbal src/Jackalope/Transport/DoctrineDBAL/Client.php
 
 use indexmap::IndexMap;
-use php_value::ops::to_int;
-use php_value::{PhpArray, Thrown, Value};
-use php2rust_phpcr::{
+use php2rs_compatibility_tools::value::ops::to_int;
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
+use php2rs_phpcr_phpcr::{
     ExceptionClass, PropertyType, ReferentialIntegrityException, RepositoryException,
 };
 

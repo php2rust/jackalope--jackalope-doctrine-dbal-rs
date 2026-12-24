@@ -3,10 +3,10 @@
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 
-use php_value::object::StdClass;
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::object::StdClass;
+use php2rs_compatibility_tools::value::{PhpArray, Value};
 use php2rs_jackalope_jackalope_doctrine_dbal::{CachedClient, Caches, KeySanitizer};
-use php2rust_jackalope::{Factory, RawNode};
+use php2rs_jackalope_jackalope::{Factory, RawNode};
 use psr_simple_cache::{CacheInterface, Throwable, Ttl};
 
 use crate::support::{Fixture, array_cache, connection};

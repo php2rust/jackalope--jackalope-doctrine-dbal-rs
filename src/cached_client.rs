@@ -4,22 +4,22 @@ use std::fmt;
 use std::sync::{Arc, Mutex, Weak};
 
 use indexmap::IndexMap;
-use php_value::serialize::serialize;
-use php_value::stream::Resource;
-use php_value::url::urlencode;
-use php_value::{PhpArray, PhpString, Thrown, Value};
-use php2rust_doctrine_dbal::Connection;
-use php2rust_jackalope::node_type::{NodeTypeData, NodeTypeManager};
-use php2rust_jackalope::query::{Query, RawRow};
-use php2rust_jackalope::transport::{
+use php2rs_compatibility_tools::value::serialize::serialize;
+use php2rs_compatibility_tools::value::stream::Resource;
+use php2rs_compatibility_tools::value::url::urlencode;
+use php2rs_compatibility_tools::value::{PhpArray, PhpString, Thrown, Value};
+use php2rs_doctrine_dbal::Connection;
+use php2rs_jackalope_jackalope::node_type::{NodeTypeData, NodeTypeManager};
+use php2rs_jackalope_jackalope::query::{Query, RawRow};
+use php2rs_jackalope_jackalope::transport::{
     AddNodeOperation, MoveNodeOperation, NodeTypeManagementInterface, QueryInterface,
     RemoveNodeOperation, RemovePropertyOperation, TransactionInterface, TransportInterface,
     WorkspaceManagementInterface, WritingInterface,
 };
-use php2rust_jackalope::{FactoryInterface, Node, RawNode};
-use php2rust_phpcr::node_type::NodeTypeDefinitionInterface;
-use php2rust_phpcr::poison::IgnorePoison;
-use php2rust_phpcr::{
+use php2rs_jackalope_jackalope::{FactoryInterface, Node, RawNode};
+use php2rs_phpcr_phpcr::node_type::NodeTypeDefinitionInterface;
+use php2rs_phpcr_phpcr::poison::IgnorePoison;
+use php2rs_phpcr_phpcr::{
     CredentialsInterface, ExceptionClass, ItemInterface as _, ItemNotFoundException,
     NodeInterface as _, OneOrMany,
 };

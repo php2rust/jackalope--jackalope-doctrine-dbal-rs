@@ -12,7 +12,7 @@ use std::sync::Arc;
 
 pub use doctrine_dbal_helper::DoctrineDbalHelper;
 pub use init_doctrine_dbal_command::InitDoctrineDbalCommand;
-use php2rust_phpcr_utils::console::command::{
+use php2rs_phpcr_phpcr_utils::console::command::{
     NodeDumpCommand, NodeMoveCommand, NodeRemoveCommand, NodeTouchCommand, NodeTypeListCommand,
     NodeTypeRegisterCommand, WorkspaceCreateCommand, WorkspaceDeleteCommand,
     WorkspaceExportCommand, WorkspaceImportCommand, WorkspaceListCommand, WorkspacePurgeCommand,
@@ -27,7 +27,7 @@ use symfony_console::helper::helper_set::HelperSet;
 ///
 /// The init command needs the [`DoctrineDbalHelper`]. All other commands
 /// need the helper with the session,
-/// [`PhpcrHelper`](php2rust_phpcr_utils::console::helper::PhpcrHelper).
+/// [`PhpcrHelper`](php2rs_phpcr_phpcr_utils::console::helper::PhpcrHelper).
 ///
 /// # Errors
 ///

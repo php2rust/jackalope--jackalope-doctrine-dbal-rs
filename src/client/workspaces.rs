@@ -6,9 +6,9 @@ use std::any::Any;
 use std::mem;
 use std::sync::Arc;
 
-use php_value::{PhpArray, PhpString, Thrown, Value};
-use php2rust_phpcr::query::query_interface;
-use php2rust_phpcr::{
+use php2rs_compatibility_tools::value::{PhpArray, PhpString, Thrown, Value};
+use php2rs_phpcr_phpcr::query::query_interface;
+use php2rs_phpcr_phpcr::{
     CredentialsInterface, ExceptionClass, LoginException, NoSuchWorkspaceException,
     RepositoryException, repository_interface as descriptor,
 };

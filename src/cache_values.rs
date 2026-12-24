@@ -3,13 +3,13 @@
 //!
 //! Upstream: none
 
-use php_value::object::StdClass;
-use php_value::{Key, PhpArray, Value};
-use php2rust_jackalope::node_type::{
+use php2rs_compatibility_tools::value::object::StdClass;
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
+use php2rs_jackalope_jackalope::node_type::{
     ItemDefinitionData, NodeDefinitionData, NodeTypeData, PropertyDefinitionData,
 };
-use php2rust_jackalope::query::{RawColumn, RawRow};
-use php2rust_jackalope::{RawNode, RawValue};
+use php2rs_jackalope_jackalope::query::{RawColumn, RawRow};
+use php2rs_jackalope_jackalope::{RawNode, RawValue};
 
 use crate::database::number;
 use crate::support::{array, column, column_text, list, text};

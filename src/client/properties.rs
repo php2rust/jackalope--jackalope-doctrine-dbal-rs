@@ -6,14 +6,14 @@ use std::any::Any;
 use std::sync::Arc;
 
 use indexmap::IndexMap;
-use php_value::datetime::{DateTime, TimeZone};
-use php_value::stream::{fclose, stream_get_contents};
-use php_value::{PhpArray, PhpString, Thrown, Value};
-use php2rust_jackalope::Property;
-use php2rust_phpcr::{
+use php2rs_compatibility_tools::value::datetime::{DateTime, TimeZone};
+use php2rs_compatibility_tools::value::stream::{fclose, stream_get_contents};
+use php2rs_compatibility_tools::value::{PhpArray, PhpString, Thrown, Value};
+use php2rs_jackalope_jackalope::Property;
+use php2rs_phpcr_phpcr::{
     ExceptionClass, OneOrMany, PropertyInterface, PropertyType, RepositoryException,
 };
-use php2rust_phpcr_utils::ValueConverter;
+use php2rs_phpcr_phpcr_utils::ValueConverter;
 
 use super::references::{PropertyReferences, Targets};
 use crate::support::text;

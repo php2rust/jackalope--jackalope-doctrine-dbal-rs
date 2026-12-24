@@ -1159,7 +1159,8 @@ dependencies = [
 [[package]]
 name = "mysql"
 version = "28.0.4"
-source = "git+https://github.com/php2rust/doctrine--dbal-rs?branch=main#c428840b4bf0388b1fcc0dcd8e1442e75a9e3544"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ca3de8a73b7c70f76dbcdd4b6abc9b53bbb6c4f7bd6c79d8e8a7ea2157c02487"
 dependencies = [
  "arc-swap",
  "bufstream",
@@ -1340,19 +1341,73 @@ dependencies = [
 ]
 
 [[package]]
+name = "php2rs-compatibility-tools"
+version = "0.1.0"
+source = "git+https://github.com/php2rust/compatibility-tools?branch=main#835c496a48499ba805418c70cd3abb87efa3dda7"
+dependencies = [
+ "fancy-regex",
+ "getrandom 0.4.4",
+ "icu_collator",
+ "icu_locale_core",
+ "icu_normalizer",
+ "icu_properties",
+ "idna",
+ "jiff 1.1.1",
+ "serde_json",
+]
+
+[[package]]
+name = "php2rs-doctrine-dbal"
+version = "0.1.0+4.6.0"
+source = "git+https://github.com/php2rust/doctrine--dbal-rs?branch=main#03f828103add3c58c9f1f28e8e2321281a75d91e"
+dependencies = [
+ "bytes",
+ "fallible-iterator 0.2.0",
+ "mysql",
+ "php2rs-compatibility-tools",
+ "php2rs-doctrine-deprecations",
+ "php2rs-php-fig-log",
+ "postgres-protocol",
+ "rusqlite",
+ "sha1 0.11.0",
+ "sha2 0.11.3",
+ "symfony-service-contracts",
+]
+
+[[package]]
+name = "php2rs-doctrine-deprecations"
+version = "0.1.0+1.1.6"
+source = "git+https://github.com/php2rust/doctrine--deprecations-rs?branch=main#52a2f7b882f98b55e991d106a16174c81a51c612"
+dependencies = [
+ "php2rs-compatibility-tools",
+]
+
+[[package]]
+name = "php2rs-jackalope-jackalope"
+version = "0.1.0+2.0.1"
+source = "git+https://github.com/php2rust/jackalope--jackalope-rs?branch=main#f8c2fe392c13ef3e2c8d87aa57612079aa40ae82"
+dependencies = [
+ "indexmap",
+ "php2rs-compatibility-tools",
+ "php2rs-php-fig-log",
+ "php2rs-phpcr-phpcr",
+ "php2rs-phpcr-phpcr-utils",
+ "quick-xml",
+]
+
+[[package]]
 name = "php2rs-jackalope-jackalope-doctrine-dbal"
 version = "0.1.0+2.0.3"
 dependencies = [
  "indexmap",
  "php-dom-xpath",
- "php2rust-doctrine-dbal",
- "php2rust-jackalope",
- "php2rust-phpcr",
- "php2rust-phpcr-utils",
- "php2rust-regex",
+ "php2rs-compatibility-tools",
+ "php2rs-doctrine-dbal",
+ "php2rs-jackalope-jackalope",
+ "php2rs-php-fig-log",
+ "php2rs-phpcr-phpcr",
+ "php2rs-phpcr-phpcr-utils",
  "php2rust-symfony-console",
- "php2rust-value",
- "psr-log",
  "psr-simple-cache",
  "quick-xml",
  "rstest",
@@ -1362,107 +1417,70 @@ dependencies = [
 ]
 
 [[package]]
+name = "php2rs-php-fig-container"
+version = "0.1.0+2.0.2"
+source = "git+https://github.com/php2rust/php-fig--container-rs?branch=main#7419508a81c77b38f04f108d9f82dcda845b7d70"
+dependencies = [
+ "php2rs-compatibility-tools",
+]
+
+[[package]]
+name = "php2rs-php-fig-log"
+version = "0.1.0+3.0.2"
+source = "git+https://github.com/php2rust/php-fig--log-rs?branch=main#88c75436c629f7df3f613f9be03acd00ea57a829"
+dependencies = [
+ "php2rs-compatibility-tools",
+]
+
+[[package]]
+name = "php2rs-phpcr-phpcr"
+version = "0.1.0+2.1.14"
+source = "git+https://github.com/php2rust/phpcr--phpcr-rs?branch=main#10f1019d94026f5e2242030587a27dc244e588db"
+dependencies = [
+ "php2rs-compatibility-tools",
+]
+
+[[package]]
+name = "php2rs-phpcr-phpcr-utils"
+version = "0.1.0+2.0.3"
+source = "git+https://github.com/php2rust/phpcr--phpcr-utils-rs?branch=main#ca60fc0f5532ae6cf0418682c3fc677d00429153"
+dependencies = [
+ "php2rs-compatibility-tools",
+ "php2rs-phpcr-phpcr",
+ "php2rust-symfony-console",
+ "uuid",
+]
+
+[[package]]
 name = "php2rust-date"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#b56c0644848c9854c04d5e368a50a6bd38d996cb"
+source = "git+https://github.com/php2rust/compatibility-tools?branch=main#835c496a48499ba805418c70cd3abb87efa3dda7"
 dependencies = [
- "jiff 1.1.1",
- "php2rust-value",
+ "php2rs-compatibility-tools",
 ]
-
-[[package]]
-name = "php2rust-doctrine-dbal"
-version = "0.1.0"
-source = "git+https://github.com/php2rust/doctrine--dbal-rs?branch=main#c428840b4bf0388b1fcc0dcd8e1442e75a9e3544"
-dependencies = [
- "bytes",
- "fallible-iterator 0.2.0",
- "mysql",
- "php2rust-doctrine-deprecations",
- "php2rust-regex",
- "php2rust-value",
- "postgres-protocol",
- "psr-log",
- "rusqlite",
- "sha1 0.11.0",
- "sha2 0.11.3",
- "symfony-service-contracts",
-]
-
-[[package]]
-name = "php2rust-doctrine-deprecations"
-version = "0.1.0"
-source = "git+https://github.com/php2rust/doctrine--deprecations-rs?branch=main#6857ef3ad86f27510a848c803b216d01993c5870"
-dependencies = [
- "php2rust-value",
-]
-
-[[package]]
-name = "php2rust-dom"
-version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#b56c0644848c9854c04d5e368a50a6bd38d996cb"
 
 [[package]]
 name = "php2rust-dom-html"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#b56c0644848c9854c04d5e368a50a6bd38d996cb"
+source = "git+https://github.com/php2rust/compatibility-tools?branch=main#835c496a48499ba805418c70cd3abb87efa3dda7"
+dependencies = [
+ "php2rs-compatibility-tools",
+]
 
 [[package]]
 name = "php2rust-intl"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#b56c0644848c9854c04d5e368a50a6bd38d996cb"
+source = "git+https://github.com/php2rust/compatibility-tools?branch=main#835c496a48499ba805418c70cd3abb87efa3dda7"
 dependencies = [
- "icu_collator",
- "icu_locale_core",
- "icu_normalizer",
- "icu_properties",
- "idna",
- "php2rust-value",
-]
-
-[[package]]
-name = "php2rust-jackalope"
-version = "0.1.0"
-source = "git+https://github.com/php2rust/jackalope--jackalope-rs?branch=main#b9c550583e2f8a1f3ea29829985f6757c4fcdeea"
-dependencies = [
- "indexmap",
- "php2rust-date",
- "php2rust-dom",
- "php2rust-phpcr",
- "php2rust-phpcr-utils",
- "php2rust-regex",
- "php2rust-value",
- "psr-log",
- "quick-xml",
-]
-
-[[package]]
-name = "php2rust-phpcr"
-version = "0.1.0"
-source = "git+https://github.com/php2rust/phpcr--phpcr-rs?branch=main#ca9e7fa9307e046d294f08ab52544edb799da75e"
-dependencies = [
- "php2rust-date",
- "php2rust-value",
-]
-
-[[package]]
-name = "php2rust-phpcr-utils"
-version = "0.1.0"
-source = "git+https://github.com/php2rust/phpcr--phpcr-utils-rs?branch=main#771afad6baf2ea541412077c473f9f8cc41e953c"
-dependencies = [
- "php2rust-date",
- "php2rust-phpcr",
- "php2rust-symfony-console",
- "php2rust-value",
- "uuid",
+ "php2rs-compatibility-tools",
 ]
 
 [[package]]
 name = "php2rust-regex"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#b56c0644848c9854c04d5e368a50a6bd38d996cb"
+source = "git+https://github.com/php2rust/compatibility-tools?branch=main#835c496a48499ba805418c70cd3abb87efa3dda7"
 dependencies = [
- "fancy-regex",
+ "php2rs-compatibility-tools",
 ]
 
 [[package]]
@@ -1497,11 +1515,9 @@ source = "git+https://github.com/php2rust/symfony--symfony-rs?branch=main#4e7c25
 [[package]]
 name = "php2rust-value"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#b56c0644848c9854c04d5e368a50a6bd38d996cb"
+source = "git+https://github.com/php2rust/compatibility-tools?branch=main#835c496a48499ba805418c70cd3abb87efa3dda7"
 dependencies = [
- "getrandom 0.4.4",
- "jiff 1.1.1",
- "serde_json",
+ "php2rs-compatibility-tools",
 ]
 
 [[package]]
@@ -1612,17 +1628,17 @@ dependencies = [
 [[package]]
 name = "psr-container"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/php-fig--container-rs?branch=main#cde963f21b2534b081657704c39b23069157d0e7"
+source = "git+https://github.com/php2rust/php-fig--container-rs?branch=main#7419508a81c77b38f04f108d9f82dcda845b7d70"
 dependencies = [
- "php2rust-value",
+ "php2rs-php-fig-container",
 ]
 
 [[package]]
 name = "psr-log"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/php-fig--log-rs?branch=main#2e9a33e8a7fc52f05a604d097dce30335be1c88b"
+source = "git+https://github.com/php2rust/php-fig--log-rs?branch=main#88c75436c629f7df3f613f9be03acd00ea57a829"
 dependencies = [
- "php2rust-value",
+ "php2rs-php-fig-log",
 ]
 
 [[package]]

@@ -3,12 +3,12 @@
 use std::fmt;
 use std::sync::Arc;
 
-use php_value::{Key, PhpArray, PhpObject, Thrown, Value};
-use php2rust_doctrine_dbal::Connection;
-use php2rust_jackalope::transport::TransportInterface;
-use php2rust_jackalope::transport::logging::LoggerInterface;
-use php2rust_jackalope::{Factory, FactoryInterface, Repository, RepositoryOptions};
-use php2rust_phpcr::{
+use php2rs_compatibility_tools::value::{Key, PhpArray, PhpObject, Thrown, Value};
+use php2rs_doctrine_dbal::Connection;
+use php2rs_jackalope_jackalope::transport::TransportInterface;
+use php2rs_jackalope_jackalope::transport::logging::LoggerInterface;
+use php2rs_jackalope_jackalope::{Factory, FactoryInterface, Repository, RepositoryOptions};
+use php2rs_phpcr_phpcr::{
     ConfigurationException, ExceptionClass, RepositoryFactoryInterface, RepositoryInterface,
 };
 

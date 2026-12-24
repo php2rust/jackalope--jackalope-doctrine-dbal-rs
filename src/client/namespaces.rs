@@ -3,12 +3,12 @@
 //! Upstream: jackalope/jackalope-doctrine-dbal src/Jackalope/Transport/DoctrineDBAL/Client.php
 
 use indexmap::IndexMap;
-use php_value::{PhpArray, Thrown, Value};
-use php2rust_phpcr::namespace_registry_interface::{
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
+use php2rs_phpcr_phpcr::namespace_registry_interface::{
     NAMESPACE_EMPTY, NAMESPACE_JCR, NAMESPACE_MIX, NAMESPACE_NT, NAMESPACE_SV, NAMESPACE_XML,
     PREFIX_EMPTY, PREFIX_JCR, PREFIX_MIX, PREFIX_NT, PREFIX_SV, PREFIX_XML,
 };
-use php2rust_phpcr::{ExceptionClass, NamespaceException};
+use php2rs_phpcr_phpcr::{ExceptionClass, NamespaceException};
 
 use super::Parent;
 use crate::support::{array, column_text};

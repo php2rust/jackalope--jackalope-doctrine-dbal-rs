@@ -1,10 +1,10 @@
 //! Upstream: jackalope/jackalope-doctrine-dbal tests/Transport/DoctrineDBAL/XmlPropsRemover/XmlPropsRemoverTest.php
 
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
 use php2rs_jackalope_jackalope_doctrine_dbal::xml_parser::XmlToPropsParser;
 use php2rs_jackalope_jackalope_doctrine_dbal::xml_props_remover::XmlPropsRemover;
-use php2rust_jackalope::RawNode;
-use php2rust_phpcr_utils::ValueConverter;
+use php2rs_jackalope_jackalope::RawNode;
+use php2rs_phpcr_phpcr_utils::ValueConverter;
 
 #[test]
 fn testRemoveProps() {

@@ -3,15 +3,15 @@
 //! Upstream: jackalope/jackalope-doctrine-dbal src/Jackalope/Transport/DoctrineDBAL/Client.php
 
 use indexmap::IndexMap;
-use php_value::{PhpArray, Thrown, Value};
-use php2rust_jackalope::query::{Query, RawColumn, RawRow};
-use php2rust_jackalope::{RawNode, RawValue};
-use php2rust_phpcr::ExceptionClass;
-use php2rust_phpcr::query::qom::{
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
+use php2rs_jackalope_jackalope::query::{Query, RawColumn, RawRow};
+use php2rs_jackalope_jackalope::{RawNode, RawValue};
+use php2rs_phpcr_phpcr::ExceptionClass;
+use php2rs_phpcr_phpcr::query::qom::{
     ColumnInterface, QueryObjectModelInterface, SelectorInterface as _,
 };
-use php2rust_phpcr::query::{InvalidQueryException, query_interface};
-use php2rust_phpcr_utils::qom::Sql2ToQomQueryConverter;
+use php2rs_phpcr_phpcr::query::{InvalidQueryException, query_interface};
+use php2rs_phpcr_phpcr_utils::qom::Sql2ToQomQueryConverter;
 
 use super::Parent;
 use super::reading::is_set;

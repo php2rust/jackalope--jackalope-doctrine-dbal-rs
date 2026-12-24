@@ -7,7 +7,7 @@ use std::fmt::Write as _;
 use std::mem;
 
 use php_dom_xpath::{AttributeNode, NodeId, NodeType, QName, Tree};
-use php2rust_phpcr::namespace_registry_interface::NAMESPACE_XML;
+use php2rs_phpcr_phpcr::namespace_registry_interface::NAMESPACE_XML;
 use quick_xml::Reader;
 use quick_xml::escape::resolve_xml_entity;
 use quick_xml::events::{BytesStart, Event};

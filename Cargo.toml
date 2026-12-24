@@ -3,8 +3,14 @@ name = "php2rs-jackalope-jackalope-doctrine-dbal"
 version = "0.1.0+2.0.3"
 edition = "2024"
 license = "MIT"
+# Not published before the owner's decision.
 publish = false
-description = "Port of jackalope/jackalope-doctrine-dbal"
+description = "Port of jackalope/jackalope-doctrine-dbal to Rust, with the behaviour of the PHP package"
+repository = "https://github.com/php2rust/jackalope--jackalope-doctrine-dbal-rs"
+homepage = "https://www.php2rust.io/"
+readme = "README.md"
+keywords = ["php", "php2rust", "jackalope", "phpcr", "doctrine"]
+include = ["/src", "/docs/port.md", "/README.md", "/LICENSE*"]
 # The integration tests build as one binary (tests/main.rs) instead of one
 # per file: one link and one set of build artifacts.
 autotests = false
@@ -17,31 +23,30 @@ path = "tests/main.rs"
 default = ["pdo_sqlite"]
 # SQLite with the pdo_sqlite driver. The transport registers the functions
 # EXTRACTVALUE and CONCAT on the connection.
-pdo_sqlite = ["php2rust-doctrine-dbal/pdo_sqlite", "dep:rusqlite"]
+pdo_sqlite = ["php2rs-doctrine-dbal/pdo_sqlite", "dep:rusqlite"]
 # The other databases of upstream.
-pdo_mysql = ["php2rust-doctrine-dbal/pdo_mysql"]
-pdo_pgsql = ["php2rust-doctrine-dbal/pdo_pgsql"]
+pdo_mysql = ["php2rs-doctrine-dbal/pdo_mysql"]
+pdo_pgsql = ["php2rs-doctrine-dbal/pdo_pgsql"]
 # The console command and helper, on symfony-console.
-console = ["dep:symfony-console", "php2rust-phpcr-utils/console"]
+console = ["dep:symfony-console", "php2rs-phpcr-phpcr-utils/console"]
 
 [dependencies]
 indexmap = "2.12"
 php-dom-xpath = { workspace = true }
-php-value = { workspace = true }
-php2rust-doctrine-dbal = { workspace = true }
-php2rust-regex = { workspace = true }
-php2rust-jackalope = { workspace = true }
-php2rust-phpcr = { workspace = true }
-php2rust-phpcr-utils = { workspace = true }
+php2rs-compatibility-tools = { workspace = true, features = ["regex", "value"] }
+php2rs-doctrine-dbal = { workspace = true }
+php2rs-jackalope-jackalope = { workspace = true }
+php2rs-phpcr-phpcr = { workspace = true }
+php2rs-phpcr-phpcr-utils = { workspace = true }
 psr-simple-cache = { workspace = true }
 quick-xml = "0.42"
-# The same version as in php2rust-doctrine-dbal, which opens the connection.
+# The same version as in php2rs-doctrine-dbal, which opens the connection.
 rusqlite = { version = "0.43.0", default-features = false, features = ["bundled", "functions"], optional = true }
 symfony-console = { workspace = true, optional = true }
 
 [dev-dependencies]
 rstest = "0.28"
-php-value = { workspace = true, features = ["vectors"] }
+php2rs-compatibility-tools = { workspace = true, features = ["value", "vectors"] }
 psr-log = { workspace = true }
 serde_json = "1.0.154"
 symfony-cache = { workspace = true }
@@ -61,17 +66,16 @@ resolver = "3"
 # source with a local path in an uncommitted .cargo/config.toml (see
 # README.md).
 [workspace.dependencies]
-php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
-php2rust-regex = { git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
+php2rs-compatibility-tools = { version = "0.1.0", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
 # The database.
-php2rust-doctrine-dbal = { git = "https://github.com/php2rust/doctrine--dbal-rs", branch = "main", default-features = false }
+php2rs-doctrine-dbal = { version = "0.1.0", git = "https://github.com/php2rust/doctrine--dbal-rs", branch = "main", default-features = false }
 # PHPCR and its implementation, for which this is a transport.
-php2rust-jackalope = { git = "https://github.com/php2rust/jackalope--jackalope-rs", branch = "main" }
-php2rust-phpcr = { git = "https://github.com/php2rust/phpcr--phpcr-rs", branch = "main" }
-php2rust-phpcr-utils = { git = "https://github.com/php2rust/phpcr--phpcr-utils-rs", branch = "main" }
+php2rs-jackalope-jackalope = { version = "0.1.0", git = "https://github.com/php2rust/jackalope--jackalope-rs", branch = "main" }
+php2rs-phpcr-phpcr = { version = "0.1.0", git = "https://github.com/php2rust/phpcr--phpcr-rs", branch = "main" }
+php2rs-phpcr-phpcr-utils = { version = "0.1.0", git = "https://github.com/php2rust/phpcr--phpcr-utils-rs", branch = "main" }
 # psr/simple-cache for the CachedClient, psr/log for the tests.
 psr-simple-cache = { git = "https://github.com/php2rust/php-fig--simple-cache-rs", branch = "main" }
-psr-log = { git = "https://github.com/php2rust/php-fig--log-rs", branch = "main" }
+psr-log = { package = "php2rs-php-fig-log", version = "0.1.0", git = "https://github.com/php2rust/php-fig--log-rs", branch = "main" }
 # DOMXPath for the SQL function EXTRACTVALUE, symfony/console for the command
 # (`console` feature), symfony/cache for the tests.
 php-dom-xpath = { git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }

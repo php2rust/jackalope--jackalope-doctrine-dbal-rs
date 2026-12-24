@@ -11,15 +11,15 @@
 use std::env;
 use std::sync::{Arc, Mutex, MutexGuard};
 
-use php_value::{Key, PhpArray, Thrown, Value};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Thrown, Value};
 use php2rs_jackalope_jackalope_doctrine_dbal::{
     CachedClient, Caches, Client, FullClient, RepositorySchema, RepositorySchemaOptions, block_on,
 };
-use php2rust_doctrine_dbal::tools::DsnParser;
-use php2rust_doctrine_dbal::{Connection, DriverManager, ParameterTypes};
-use php2rust_jackalope::{Factory, Repository, RepositoryOptions};
-use php2rust_phpcr::poison::IgnorePoison;
-use php2rust_phpcr::{
+use php2rs_doctrine_dbal::tools::DsnParser;
+use php2rs_doctrine_dbal::{Connection, DriverManager, ParameterTypes};
+use php2rs_jackalope_jackalope::{Factory, Repository, RepositoryOptions};
+use php2rs_phpcr_phpcr::poison::IgnorePoison;
+use php2rs_phpcr_phpcr::{
     CredentialsInterface, NodeInterface, PropertyInterface, RepositoryInterface as _,
     SessionInterface, SimpleCredentials,
 };

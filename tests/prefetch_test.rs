@@ -1,7 +1,7 @@
 //! Upstream: jackalope/jackalope-doctrine-dbal tests/Transport/DoctrineDBAL/PrefetchTest.php
 
-use php_value::Value;
-use php2rust_jackalope::{RawNode, RawValue};
+use php2rs_compatibility_tools::value::Value;
+use php2rs_jackalope_jackalope::{RawNode, RawValue};
 
 use crate::support::{Fixture, Kind, add, set};
 
