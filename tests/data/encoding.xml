@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sv:node
+	xmlns:mix="http://www.jcp.org/jcr/mix/1.0"
+	xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+	xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	xmlns:jcr="http://www.jcp.org/jcr/1.0"
+	xmlns:sv="http://www.jcp.org/jcr/sv/1.0"
+	xmlns:phpcr="http://www.jcp.org/jcr/phpcr/1.0"
+	xmlns:rep="internal">
+	<sv:property sv:name="ampersand" sv:type="String" sv:multi-valued="0"><sv:value length="13">foo &amp; bar&amp;baz</sv:value></sv:property>
+</sv:node>

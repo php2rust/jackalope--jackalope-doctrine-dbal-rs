@@ -1,6 +1,6 @@
 [package]
-name = "php2rust-jackalope-doctrine-dbal"
-version = "0.1.0"
+name = "php2rs-jackalope-jackalope-doctrine-dbal"
+version = "0.1.0+2.0.3"
 edition = "2024"
 license = "MIT"
 publish = false
@@ -29,7 +29,7 @@ indexmap = "2.12"
 php-dom-xpath = { workspace = true }
 php-value = { workspace = true }
 php2rust-doctrine-dbal = { workspace = true }
-php2rust-dom = { workspace = true }
+php2rust-regex = { workspace = true }
 php2rust-jackalope = { workspace = true }
 php2rust-phpcr = { workspace = true }
 php2rust-phpcr-utils = { workspace = true }
@@ -40,6 +40,7 @@ rusqlite = { version = "0.43.0", default-features = false, features = ["bundled"
 symfony-console = { workspace = true, optional = true }
 
 [dev-dependencies]
+rstest = "0.28"
 php-value = { workspace = true, features = ["vectors"] }
 psr-log = { workspace = true }
 serde_json = "1.0.154"
@@ -61,7 +62,7 @@ resolver = "3"
 # README.md).
 [workspace.dependencies]
 php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
-php2rust-dom = { git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
+php2rust-regex = { git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
 # The database.
 php2rust-doctrine-dbal = { git = "https://github.com/php2rust/doctrine--dbal-rs", branch = "main", default-features = false }
 # PHPCR and its implementation, for which this is a transport.
