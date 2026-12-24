@@ -97,7 +97,9 @@ struct State {
     workspace_name: Option<String>,
     /// The identifiers of the nodes by path.
     node_identifiers: IndexMap<String, String>,
-    node_type_manager: Option<Weak<NodeTypeManager>>,
+    /// Those of the sessions that use this transport, the last one at the end.
+    /// PHP keeps the last one only, and keeps it alive.
+    node_type_managers: Vec<Weak<NodeTypeManager>>,
     is_in_transaction: bool,
     namespaces: Option<IndexMap<String, String>>,
     /// The namespaces before the transaction.
@@ -155,7 +157,7 @@ impl Client {
                 credentials: None,
                 workspace_name: None,
                 node_identifiers: IndexMap::new(),
-                node_type_manager: None,
+                node_type_managers: Vec::new(),
                 is_in_transaction: false,
                 namespaces: None,
                 original_namespaces: None,
@@ -280,16 +282,22 @@ impl Client {
     }
 
     fn node_type_manager(&self) -> Result<Arc<NodeTypeManager>, Thrown> {
-        let manager = self.state().node_type_manager.clone();
-        let Some(manager) = manager else {
+        let state = self.state();
+        if state.node_type_managers.is_empty() {
             return Err(Thrown::new(
                 "Error",
                 "Typed property Jackalope\\Transport\\DoctrineDBAL\\Client::$nodeTypeManager \
                  must not be accessed before initialization",
                 0,
             ));
-        };
-        manager.upgrade().ok_or_else(|| {
+        }
+        let manager = state
+            .node_type_managers
+            .iter()
+            .rev()
+            .find_map(Weak::upgrade);
+        drop(state);
+        manager.ok_or_else(|| {
             Thrown::new(
                 "LogicException",
                 "The session of this transport does not exist any more.",
@@ -503,7 +511,11 @@ impl TransportInterface for Client {
     }
 
     fn set_node_type_manager(&self, node_type_manager: Weak<NodeTypeManager>) {
-        self.state().node_type_manager = Some(node_type_manager);
+        let mut state = self.state();
+        let managers = &mut state.node_type_managers;
+        managers.retain(|manager| manager.strong_count() > 0);
+        managers.push(node_type_manager);
+        drop(state);
     }
 
     fn get_node_types(&self, node_types: &[String]) -> Result<Vec<NodeTypeData>, Thrown> {

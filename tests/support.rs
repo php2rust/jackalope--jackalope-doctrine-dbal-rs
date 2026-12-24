@@ -37,6 +37,7 @@ pub enum Kind {
 pub struct Fixture {
     pub connection: Arc<Connection>,
     pub transport: Arc<dyn FullClient>,
+    repository: Arc<Repository>,
     pub session: Arc<dyn SessionInterface>,
     /// Only one test at a time uses the database of a server.
     _guard: Option<MutexGuard<'static, ()>>,
@@ -70,6 +71,12 @@ pub fn array_cache() -> Arc<dyn CacheInterface> {
     Arc::new(Psr16Cache::new(Arc::new(ArrayAdapter::new())))
 }
 
+fn login(repository: &Arc<Repository>) -> Arc<dyn SessionInterface> {
+    let credentials: Arc<dyn CredentialsInterface> =
+        Arc::new(SimpleCredentials::new("user", "passwd"));
+    repository.login(Some(&credentials), Some("tests")).unwrap()
+}
+
 impl Fixture {
     pub fn new(kind: Kind) -> Self {
         let (connection, guard) = connection();
@@ -96,15 +103,19 @@ impl Fixture {
         let options = RepositoryOptions::default();
         let repository = Repository::new(None, Arc::clone(&transport) as _, options);
         transport.create_workspace("tests", None).unwrap();
-        let credentials: Arc<dyn CredentialsInterface> =
-            Arc::new(SimpleCredentials::new("user", "passwd"));
-        let session = repository.login(Some(&credentials), Some("tests")).unwrap();
+        let session = login(&repository);
         Self {
             connection,
             transport,
+            repository,
             session,
             _guard: guard,
         }
+    }
+
+    /// Another session on the same transport.
+    pub fn login(&self) -> Arc<dyn SessionInterface> {
+        login(&self.repository)
     }
 
     pub fn root(&self) -> Arc<dyn NodeInterface> {

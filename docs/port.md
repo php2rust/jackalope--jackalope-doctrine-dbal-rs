@@ -78,6 +78,11 @@ What PHP does in another way:
 - The methods of Doctrine DBAL are `async`, and those of PHPCR are not. The
   transport waits in the thread for the result. All drivers of the port
   answer immediately.
+- The transport does not keep a session alive. PHP reads the node types for a
+  query from the last session, also after it ends. Here, when the last
+  session ends, they come from the last one that is still there. A node type
+  that the ended session registered is then not known if that other session
+  read all node types before.
 - `Parameters` makes the array of parameters for the factory, because an
   array of PHP cannot have an object of Rust (the connection, the caches,
   the logger, the generator of the identifiers) in it directly.

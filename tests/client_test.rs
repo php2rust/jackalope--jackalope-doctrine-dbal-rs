@@ -4,7 +4,7 @@
 use php2rs_compatibility_tools::value::Value;
 use php2rs_compatibility_tools::value::datetime::{DateTime, DateTimeImmutable, TimeZone};
 use php2rs_jackalope_jackalope_doctrine_dbal::UuidGenerator;
-use php2rs_phpcr_phpcr::{ExceptionClass, PropertyType, ValueFormatException};
+use php2rs_phpcr_phpcr::{ExceptionClass, PropertyType, SessionInterface, ValueFormatException};
 use php2rs_phpcr_phpcr_utils::{NodeHelper, UUIDHelper};
 use rstest::rstest;
 
@@ -413,4 +413,31 @@ fn testDate(#[values(Kind::Client, Kind::Cached)] kind: Kind) {
     set(&child1, "date", date.clone());
     fixture.save();
     assert_eq!(format(&date), before);
+}
+
+/// All sessions of a repository share the transport. A query in one of them
+/// works when the others end, whichever came last.
+#[rstest]
+fn query_works_after_another_session_ends(#[values(Kind::Client, Kind::Cached)] kind: Kind) {
+    let fixture = Fixture::new(kind);
+    add(&fixture.root(), "topic");
+    fixture.save();
+    let found = |session: &dyn SessionInterface| {
+        let queries = session
+            .get_workspace()
+            .unwrap()
+            .get_query_manager()
+            .unwrap();
+        let statement = "SELECT * FROM [nt:unstructured] WHERE NAME() = 'topic'";
+        let query = queries.create_query(statement, "JCR-SQL2").unwrap();
+        query.execute().unwrap().get_rows().unwrap().count()
+    };
+
+    let second = fixture.login();
+    let third = fixture.login();
+    drop(third);
+    assert_eq!(found(&*fixture.session), 1);
+    assert_eq!(found(&*second), 1);
+    drop(second);
+    assert_eq!(found(&*fixture.session), 1);
 }
