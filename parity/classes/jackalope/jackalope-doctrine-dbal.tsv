@@ -1,14 +1,14 @@
 # jackalope/jackalope-doctrine-dbal at 4e807539269e83b781a98665d798fd14e02ceb2a: upstream file	classes	code lines	status	rust files
-cli-config.dist.php	-	59	pending	
-src/Jackalope/RepositoryFactoryDoctrineDBAL.php	RepositoryFactoryDoctrineDBAL	105	pending	
-src/Jackalope/Tools/Console/Command/InitDoctrineDbalCommand.php	InitDoctrineDbalCommand	97	pending	
-src/Jackalope/Tools/Console/Helper/DoctrineDbalHelper.php	DoctrineDbalHelper	19	pending	
-src/Jackalope/Transport/DoctrineDBAL/CachedClient.php	CachedClient	343	pending	
-src/Jackalope/Transport/DoctrineDBAL/Client.php	Client	1878	pending	
-src/Jackalope/Transport/DoctrineDBAL/LoggingClient.php	LoggingClient	72	pending	
-src/Jackalope/Transport/DoctrineDBAL/Query/QOMWalker.php	QOMWalker	672	pending	
-src/Jackalope/Transport/DoctrineDBAL/RepositorySchema.php	RepositorySchema	209	pending	
-src/Jackalope/Transport/DoctrineDBAL/Util/Xpath.php	Xpath	54	pending	
-src/Jackalope/Transport/DoctrineDBAL/XmlParser/XmlToPropsParser.php	XmlToPropsParser	134	pending	
-src/Jackalope/Transport/DoctrineDBAL/XmlPropsRemover/XmlPropsRemover.php	XmlPropsRemover	104	pending	
-src/dbal2_compat.php	-	2	pending	
+cli-config.dist.php	-	59	n/a: a configuration to copy; the program makes the helper set, docs/port.md has an example	
+src/Jackalope/RepositoryFactoryDoctrineDBAL.php	RepositoryFactoryDoctrineDBAL	105	ported	src/repository_factory_doctrine_dbal.rs
+src/Jackalope/Tools/Console/Command/InitDoctrineDbalCommand.php	InitDoctrineDbalCommand	97	ported	src/console/init_doctrine_dbal_command.rs
+src/Jackalope/Tools/Console/Helper/DoctrineDbalHelper.php	DoctrineDbalHelper	19	ported	src/console/doctrine_dbal_helper.rs
+src/Jackalope/Transport/DoctrineDBAL/CachedClient.php	CachedClient	343	ported	src/cached_client.rs
+src/Jackalope/Transport/DoctrineDBAL/Client.php	Client	1878	ported	src/client/mod.rs src/client/namespaces.rs src/client/node_types.rs src/client/properties.rs src/client/query.rs src/client/reading.rs src/client/references.rs src/client/workspaces.rs src/client/writing.rs src/sqlite_functions.rs
+src/Jackalope/Transport/DoctrineDBAL/LoggingClient.php	LoggingClient	72	ported	src/logging_client.rs
+src/Jackalope/Transport/DoctrineDBAL/Query/QOMWalker.php	QOMWalker	672	ported	src/query/qom_walker.rs
+src/Jackalope/Transport/DoctrineDBAL/RepositorySchema.php	RepositorySchema	209	ported	src/repository_schema.rs
+src/Jackalope/Transport/DoctrineDBAL/Util/Xpath.php	Xpath	54	ported	src/util/xpath.rs
+src/Jackalope/Transport/DoctrineDBAL/XmlParser/XmlToPropsParser.php	XmlToPropsParser	134	ported	src/xml_parser/xml_to_props_parser.rs
+src/Jackalope/Transport/DoctrineDBAL/XmlPropsRemover/XmlPropsRemover.php	XmlPropsRemover	104	ported	src/xml_props_remover/xml_props_remover.rs
+src/dbal2_compat.php	-	2	n/a: loads a class of doctrine/dbal 2 by its old name; the port uses Doctrine DBAL 4	
