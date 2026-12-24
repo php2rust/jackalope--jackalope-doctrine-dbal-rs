@@ -79,7 +79,7 @@ psr-log = { package = "php2rs-php-fig-log", version = "0.1.0", git = "https://gi
 # DOMXPath for the SQL function EXTRACTVALUE, symfony/console for the command
 # (`console` feature), symfony/cache for the tests.
 php-dom-xpath = { git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
-symfony-console = { package = "php2rust-symfony-console", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
+symfony-console = { package = "php2rs-rustfony-console", version = "0.1.0", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 symfony-cache = { git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main", features = ["simple-cache"] }
 # Lints for every member (`[lints] workspace = true`), the same rule set as
 # symfony-rs and php2rust/compatibility-tools, plus the Google Rust style
